@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 
 import { getShop } from "@/lib/shop";
-import { PayCard } from "@/components/PayCard";
+import { PaymentQrCard } from "@/components/PaymentQrCard";
 import { ReviewCard } from "@/components/ReviewCard";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SaveContactCard } from "@/components/SaveContactCard";
@@ -57,7 +57,7 @@ export default async function ShopPage({
 
       <div className="space-y-4">
         <div className="animate-fade-up [animation-delay:60ms]">
-          <PayCard shop={shop} />
+          <PaymentQrCard shop={shop} />
         </div>
 
         <div className="animate-fade-up [animation-delay:120ms]">
