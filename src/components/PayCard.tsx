@@ -80,7 +80,8 @@ export function PayCard({ shop }: { shop: ShopConfig }) {
   const hasFixedAmount = fixed != null;
   const amountValid = hasFixedAmount
     ? true
-    : typeof amount === "number" && amount > 0;
+    : amount === "" ||
+      (typeof amount === "number" && amount >= 1 && amount <= 100000);
 
   const canPay = vpaConfigured && amountValid;
 
@@ -261,11 +262,15 @@ export function PayCard({ shop }: { shop: ShopConfig }) {
             placeholder="Enter amount"
             className="glass-input text-lg font-semibold"
           />
-          {!amountValid && (
+          {amount === "" ? (
             <p className="mt-1.5 text-[11px] text-white/40">
-              Enter an amount above ₹0 to enable payment buttons.
+              Leave this blank to enter the amount in your UPI app.
             </p>
-          )}
+          ) : !amountValid ? (
+            <p className="mt-1.5 text-[11px] text-white/40">
+              Enter an amount from ₹1 to ₹100,000, or clear the field to enter it in your UPI app.
+            </p>
+          ) : null}
         </div>
       )}
 
